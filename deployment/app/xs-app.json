@@ -1,0 +1,20 @@
+{
+  "welcomeFile": "/modulename/webapp/index.html",
+  "authenticationMethod": "route",
+  "sessionTimeout": 100,
+  "routes": [
+    {
+      "source": "^/modulename/webapp/(.*)$",
+      "target": "$1",
+      "localDir": "modulename/webapp/",
+      "authenticationType": "xsuaa"
+    },
+    {
+      "source": "^/odata/v4/(.*)$",
+      "target": "/odata/v4/$1",
+      "destination": "srv-api",
+      "authenticationType": "xsuaa",
+      "csrfProtection": true
+    }
+  ]
+}
